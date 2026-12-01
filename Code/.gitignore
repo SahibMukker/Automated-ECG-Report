@@ -1,0 +1,39 @@
+# Dataset: download from PhysioNet instead of committing (~3 GB)
+
+ptb-xl-a-large-publicly-available-electrocardiography-dataset-*/
+ptb-xl*/
+*.dat
+*.hea
+
+# Generated data: signal cache (~5.2 GB) and validity mask
+*.npy
+*.npz
+
+# Model checkpoints
+# The current checkpoint is ~200 KB, so it stays tracked: anyone who
+# clones the repo can then run evaluation and the report with
+# TRAIN = False. Delete the "!" line to ignore it too.
+*.pth
+*.pt
+!ecg_classifier_folds.pth
+
+# Run outputs
+per_class_test_metrics.csv
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
