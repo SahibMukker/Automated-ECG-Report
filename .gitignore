@@ -12,10 +12,11 @@ ptb-xl*/
 # Model checkpoints
 # The current checkpoint is ~200 KB, so it stays tracked: anyone who
 # clones the repo can then run evaluation and the report with
-# TRAIN = False. Delete the "!" line to ignore it too.
+# TRAIN = False
+# ! = don't ignore current checkpoint
 *.pth
 *.pt
-!ecg_classifier_folds.pth
+!ecg_classifier_folds.pth 
 
 # Run outputs
 per_class_test_metrics.csv

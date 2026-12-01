@@ -12,8 +12,9 @@ from ecg_model_architecture import (ECGClassifier, compute_pos_weight, predict_p
 
 #---------Config---------------
 base_path = 'C:/Users/Sahib Mukker/Documents/Coding/Projects/4. Automated ECG Report/Automated-ECG-Report/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3'
-CACHE_PATH = 'ptbxl_signals_500hz_float32.npy'   # ~5.2 GB on disk, built once
-CHECKPOINT_PATH = 'ecg_classifier_folds.pth'     # new name so the old ecg_classifier.pth isn't overwritten
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+CACHE_PATH = os.path.join(SCRIPT_DIR, 'ptbxl_signals_500hz_float32.npy')   # ~5.2 GB on disk, built once
+CHECKPOINT_PATH = os.path.join(SCRIPT_DIR, 'ecg_classifier_folds.pth')
 TRAIN = False                                     # set False to only evaluate an existing checkpoint
 TRAIN_FOLDS, VAL_FOLD, TEST_FOLD = list(range(1, 9)), 9, 10
 POS_WEIGHT_MODE, POS_WEIGHT_CAP = 'sqrt', 50.0
